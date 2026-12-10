@@ -135,4 +135,25 @@ class ApiService {
             if (total > 0) onProgress(sent / total);
           },
   );
+
+  Future<Result<T>> patchFormData<T>({
+    required String path,
+    required FormData formData,
+    String method = 'PATCH',
+    void Function(double progress)? onProgress,
+    CancelToken? cancelToken,
+    T Function(dynamic json)? parser,
+  }) => _request<T>(
+    method,
+    path,
+    data: formData,
+    cancelToken: cancelToken,
+    parser: parser,
+    options: Options(sendTimeout: Duration.zero),
+    onSendProgress: onProgress == null
+        ? null
+        : (sent, total) {
+            if (total > 0) onProgress(sent / total);
+          },
+  );
 }

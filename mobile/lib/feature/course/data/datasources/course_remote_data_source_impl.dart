@@ -7,6 +7,7 @@ import 'package:edulearn_mobile/feature/course/data/model/course_list_item_model
 import 'package:edulearn_mobile/feature/course/data/model/create_course_model.dart';
 import 'package:edulearn_mobile/feature/course/data/model/delete_course_model.dart';
 import 'package:edulearn_mobile/feature/course/domain/params/create_course_params.dart';
+import 'package:edulearn_mobile/feature/course/domain/params/edit_course_params.dart';
 import 'course_remote_data_source.dart';
 
 class CourseRemoteDataSourceImpl implements CourseRemoteDataSource {
@@ -60,6 +61,31 @@ class CourseRemoteDataSourceImpl implements CourseRemoteDataSource {
     return _apiService.delete<DeleteCourseModel>(
       path: path,
       parser: DeleteCourseModel.fromJson,
+    );
+  }
+
+  @override
+  Future<Result<Map<String, dynamic>>> editCourse(
+      {required EditCourseParams params}) {
+    final String path = CourseEndPoint.editCourse + params.id;
+    //write model to from data -
+    final formData = FormData.fromMap({
+      'title': params.title,
+      'description': params.des,
+      'price': params.price,
+      'discount': params.discount,
+      if (params.startDate != null) 'discountStartDate': params.startDate,
+      if (params.endDate != null) 'discountEndDate': params.endDate,
+      if (params.thumbnail != null)
+        'thumbnail': MultipartFile.fromFile(
+          params.thumbnail!.path,
+          filename: params.thumbnail!.path.split('/').last,
+        ),
+    });
+    return _apiService.patchFormData(
+      path: path,
+      formData: formData,
+      parser: (json) => json as Map<String, dynamic>,
     );
   }
 }

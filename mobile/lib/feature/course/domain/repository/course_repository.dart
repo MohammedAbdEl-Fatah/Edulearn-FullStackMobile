@@ -3,6 +3,7 @@ import 'package:edulearn_mobile/feature/course/domain/entity/course_entity.dart'
 import 'package:edulearn_mobile/feature/course/domain/entity/course_list_item_entity.dart';
 import 'package:edulearn_mobile/feature/course/domain/entity/delete_course_entity.dart';
 import 'package:edulearn_mobile/feature/course/domain/params/create_course_params.dart';
+import 'package:edulearn_mobile/feature/course/domain/params/edit_course_params.dart';
 
 abstract class CourseRepository {
   //teacher
@@ -10,7 +11,9 @@ abstract class CourseRepository {
   Future<Result<CourseEntity>> createCourse({
     required CreateCourseParams params,
   });
-  Future<Result<String>> editCourse({required String id});
+  Future<Result<Map<String, dynamic>>> editCourse({
+    required EditCourseParams params,
+  });
   Future<Result<DeleteCourseEntity>> deleteCourse({required String id});
   //TODO:in new version add discount
   //student

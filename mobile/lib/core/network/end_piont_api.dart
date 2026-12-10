@@ -21,4 +21,5 @@ class CourseEndPoint {
   static const String createCourse = "/v2/course/create-course";
   static const String deleteCourse = "/v2/course/delete-course/";
   static const String getMyCourseTeacher = "/v2/course/get-courses-teacher/";
+  static const String editCourse = "/v2/course/edit-course/";
 }

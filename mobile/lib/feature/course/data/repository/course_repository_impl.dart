@@ -6,6 +6,8 @@ import 'package:edulearn_mobile/feature/course/domain/entity/delete_course_entit
 import 'package:edulearn_mobile/feature/course/domain/params/create_course_params.dart';
 import 'package:edulearn_mobile/feature/course/domain/repository/course_repository.dart';
 
+import '../../domain/params/edit_course_params.dart';
+
 class CourseRepositoryImpl implements CourseRepository {
   final CourseRemoteDataSource remoteDataSource;
 
@@ -20,9 +22,11 @@ class CourseRepositoryImpl implements CourseRepository {
   }
 
   @override
-  Future<Result<void>> editCourse() {
-    // TODO: implement editCourse
-    throw UnimplementedError();
+  Future<Result<Map<String, dynamic>>> editCourse({
+    required EditCourseParams params,
+  }) async {
+    final result = await remoteDataSource.editCourse(params: params);
+    return result.fold((failure) => Failed(failure), (model) => Success(model));
   }
 
   @override
