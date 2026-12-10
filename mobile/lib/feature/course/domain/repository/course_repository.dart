@@ -10,7 +10,7 @@ abstract class CourseRepository {
   Future<Result<CourseEntity>> createCourse({
     required CreateCourseParams params,
   });
-  Future<Result<void>> editCourse();
+  Future<Result<String>> editCourse({required String id});
   Future<Result<DeleteCourseEntity>> deleteCourse({required String id});
   //TODO:in new version add discount
   //student

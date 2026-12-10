@@ -60,7 +60,6 @@ class _EditInformationCourseState extends State<EditInformationCourse> {
     log("Editing course: ${args.title}");
 
     _titleController.text = args.title;
-    // _descriptionController.text = args.description; // add to entity if missing
     _isFree.value = args.price == 0;
     _priceController.text = args.price == 0 ? '' : _formatNumber(args.price);
 
