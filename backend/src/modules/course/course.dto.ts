@@ -19,9 +19,5 @@ export interface editCourseDto {
     discountEndDate?: Date | string;
     discountFrom?: Date | string;
     discountTo?: Date | string;
-    thumbnail?: {
-        url: string;
-        publicId: string;
-    };
 }
 
