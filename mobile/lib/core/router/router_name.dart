@@ -19,5 +19,6 @@ class RouterName {
   static const String editProfile = "editProfile";
   static const String createCourse = "createCourse";
   static const String editInformationCourse = "editInformationCourse";
+  static const String manageCourseFromSession = "manageCourseFromSession";
 
 }

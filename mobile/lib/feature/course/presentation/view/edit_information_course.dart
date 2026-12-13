@@ -14,6 +14,7 @@ import '../widget/course_text_field.dart';
 import '../widget/course_thumbnail_section.dart';
 import '../widget/custom_change_status_course.dart';
 import '../widget/section_title.dart';
+import '../widget/show_modal_bottom_sheet.dart';
 
 class EditInformationCourse extends StatefulWidget {
   const EditInformationCourse({super.key});
@@ -135,45 +136,10 @@ class _EditInformationCourseState extends State<EditInformationCourse> {
   }
 
   Future<bool> _confirm(String title, String message) async {
-    final result = await showModalBottomSheet<bool>(
+    final result = await CustomConfirmBottomSheet.show(
       context: context,
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(message, textAlign: TextAlign.center),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextButton(
-                      onPressed: () => Navigator.pop(sheetContext, false),
-                      child: const Text('No'),
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () => Navigator.pop(sheetContext, true),
-                      child: const Text('Yes'),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
+      title: title,
+      message: message,
     );
     return result ?? false;
   }
@@ -181,14 +147,14 @@ class _EditInformationCourseState extends State<EditInformationCourse> {
   Future<void> _save(BuildContext blocContext) async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    final cubit = blocContext.read<EditInformationCourseCubit>();
     final confirmed = await _confirm(
       'Save changes',
       'Are you sure you want to edit this course?',
     );
     if (!confirmed || !mounted) return;
-
-    cubit.editCourse(params: _buildParams());
+    await blocContext.read<EditInformationCourseCubit>().editCourse(
+      params: _buildParams(),
+    );
   }
 
   EditCourseParams _buildParams() {

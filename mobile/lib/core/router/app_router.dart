@@ -16,6 +16,7 @@ import '../../feature/course/presentation/view/create_course.dart';
 import '../../feature/home/presentation/view/home_screen.dart';
 import '../../feature/layout/presentation/view/layout_screen.dart';
 import '../../feature/profile/presentation/view/edit_profile_screen.dart';
+import '../../feature/session/presentation/view/manage_session_screen.dart';
 part 'router_name.dart';
 
 class AppRouter {
@@ -93,6 +94,12 @@ class AppRouter {
       case RouterName.layout:
         return MaterialPageRoute(
           builder: (_) => const LayoutScreen(),
+          settings: setting,
+        );
+      //all session router
+      case RouterName.manageCourseFromSession:
+        return MaterialPageRoute(
+          builder: (_) => const ManageSessionScreen(),
           settings: setting,
         );
       default:

@@ -1,3 +1,4 @@
+import 'package:edulearn_mobile/core/router/app_router.dart';
 import 'package:edulearn_mobile/core/theme/app_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -107,13 +108,18 @@ class SlidableItemCourseWidget extends StatelessWidget {
           ),
         ],
       ),
-      child: ItemCourseWidget(
-        courseName: courseName,
-        studentCount: studentCount,
-        lessonCount: lessonCount,
-        price: price,
-        status: status,
-        image: image,
+      child: GestureDetector(
+        onTap: () {
+          Navigator.pushNamed(context, RouterName.manageCourseFromSession);
+        },
+        child: ItemCourseWidget(
+          courseName: courseName,
+          studentCount: studentCount,
+          lessonCount: lessonCount,
+          price: price,
+          status: status,
+          image: image,
+        ),
       ),
     );
   }
