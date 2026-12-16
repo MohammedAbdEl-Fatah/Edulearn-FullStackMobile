@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../widget/custom_add_session_from_sheet.dart';
 import '../widget/custom_empty_session.dart';
 import '../widget/custom_info_course_session.dart';
+import '../widget/custom_list_session.dart';
 
 class ManageSessionScreen extends StatelessWidget {
   const ManageSessionScreen({super.key});
@@ -23,12 +24,11 @@ class ManageSessionScreen extends StatelessWidget {
             crossAxisAlignment: .start,
             children: [
               const CustomInfoCourseSession(),
-              //course session - empty - list
-              SizedBox(height: context.h(16)),
-              const Text('Course Session', style: AppStyle.h3SemiBold),
+
               //empty session
               SizedBox(height: context.h(16)),
-              const CustomEmptySession(),
+              // const CustomEmptySession(),
+              const CustomListSession(),
 
               //button add session
             ],
