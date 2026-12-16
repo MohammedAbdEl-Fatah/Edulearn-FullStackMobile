@@ -33,15 +33,6 @@ class Button extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 10,
           children: [
-            //text
-            Text(
-              title,
-              style: AppStyle.captionSemiBold.copyWith(
-                color: isDisabled
-                    ? AppColors.primaryDefault
-                    : AppColors.backGround,
-              ),
-            ),
             if (icon != null)
               Icon(
                 icon,
@@ -51,6 +42,15 @@ class Button extends StatelessWidget {
                     ? AppColors.primaryDefault
                     : AppColors.backGround,
               ),
+            //text
+            Text(
+              title,
+              style: AppStyle.captionSemiBold.copyWith(
+                color: isDisabled
+                    ? AppColors.primaryDefault
+                    : AppColors.backGround,
+              ),
+            ),
           ],
         ),
       ),
