@@ -21,4 +21,6 @@ class RouterName {
   static const String editInformationCourse = "editInformationCourse";
   static const String manageCourseFromSession = "manageCourseFromSession";
 
+  static const String detailsManageSession = "detailsManageSession";  
+
 }

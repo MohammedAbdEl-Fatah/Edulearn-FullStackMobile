@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -6,8 +5,8 @@ import '../../../../core/theme/app_style.dart';
 import '../../../../core/theme/extension.dart';
 
 class CustomManageSession extends StatelessWidget {
-  const CustomManageSession({super.key});
-
+  const CustomManageSession({super.key, required this.onPressed});
+  final VoidCallback onPressed;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -15,8 +14,9 @@ class CustomManageSession extends StatelessWidget {
       child: Row(
         children: [
           //Manages session =>add video or assignment
-          const Icon(
-            Icons.horizontal_split_outlined,
+          IconButton(
+            onPressed: onPressed,
+            icon: const Icon(Icons.horizontal_split_outlined),
             color: AppColors.primaryDefault,
           ),
           SizedBox(width: context.w(4)),
@@ -29,7 +29,9 @@ class CustomManageSession extends StatelessWidget {
           const Spacer(),
           //edit session
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              //navigate to edit session
+            },
             icon: const Icon(
               Icons.edit_outlined,
               color: AppColors.primaryDefault,
@@ -38,7 +40,9 @@ class CustomManageSession extends StatelessWidget {
           ),
           //delete session
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              //show sheet to confirm delete
+            },
             icon: const Icon(
               Icons.delete_outline_outlined,
               color: AppColors.errorDefault,
