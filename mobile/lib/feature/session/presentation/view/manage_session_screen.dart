@@ -4,7 +4,6 @@ import 'package:edulearn_mobile/core/widgets/button.dart';
 import 'package:flutter/material.dart';
 
 import '../widget/custom_add_session_from_sheet.dart';
-import '../widget/custom_empty_session.dart';
 import '../widget/custom_info_course_session.dart';
 import '../widget/custom_list_session.dart';
 

@@ -25,6 +25,7 @@ class SessionTabBar extends StatelessWidget {
       labelStyle: AppStyle.bodyBold,
       unselectedLabelStyle: AppStyle.body,
       labelPadding: const EdgeInsets.symmetric(horizontal: 16),
+      tabAlignment: .start,
       tabs: const [
         Tab(text: 'Videos (3)'),
         Tab(text: 'Assignment files (1)'),
