@@ -14,16 +14,22 @@ class CustomManageSession extends StatelessWidget {
       child: Row(
         children: [
           //Manages session =>add video or assignment
-          IconButton(
-            onPressed: onPressed,
-            icon: const Icon(Icons.horizontal_split_outlined),
-            color: AppColors.primaryDefault,
-          ),
-          SizedBox(width: context.w(4)),
-          Text(
-            "Manage session",
-            style: AppStyle.captionSemiBold.copyWith(
-              color: AppColors.primaryDefault,
+          GestureDetector(
+            onTap: onPressed,
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.horizontal_split_outlined,
+                  color: AppColors.primaryDefault,
+                ),
+                SizedBox(width: context.w(4)),
+                Text(
+                  "Manage session",
+                  style: AppStyle.captionSemiBold.copyWith(
+                    color: AppColors.primaryDefault,
+                  ),
+                ),
+              ],
             ),
           ),
           const Spacer(),

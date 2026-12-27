@@ -26,6 +26,12 @@ class EdulearnApp extends StatelessWidget {
           appBarTheme: const AppBarTheme(
             backgroundColor: AppColors.backGroundWhite,
           ),
+          textSelectionTheme: const TextSelectionThemeData(
+            cursorColor: AppColors.primaryDefault,
+          
+          ),
+          
+          
         ),
         onGenerateRoute: (settings) => AppRouter.generateRoute(settings),
       ),

@@ -24,25 +24,25 @@ class DetailsManageSessionScreen extends StatelessWidget {
         ),
 
         // Main content
-        body: const Padding(
-          padding: EdgeInsets.fromLTRB(16, 20, 16, 0),
+        body: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Session information
-              SessionHeader(),
+              const SessionHeader(),
 
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
 
               // Session features navigation
-              SessionTabBar(),
+              const SessionTabBar(),
 
-              SizedBox(height: 12),
+              const SizedBox(height: 12),
 
               // Feature content
               Expanded(
                 child: TabBarView(
-                  children: [VideoScreen(), AssegnmentScreen()],
+                  children: [const VideoScreen(), AssegnmentScreen()],
                 ),
               ),
             ],
