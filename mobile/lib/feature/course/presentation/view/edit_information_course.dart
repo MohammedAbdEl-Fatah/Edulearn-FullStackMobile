@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../domain/entity/course_list_item_entity.dart';
 import '../widget/coure_price_section.dart';
 import '../widget/course_text_field.dart';
@@ -109,6 +110,9 @@ class _EditInformationCourseState extends State<EditInformationCourse> {
           : today.add(const Duration(days: 7)),
       firstDate: today,
       lastDate: today.add(const Duration(days: 365 * 2)),
+      builder: (context, child) {
+        return Theme(data: AppTheme.dateOfTheme(context), child: child!);
+      },
     );
     if (picked == null || !mounted) return;
 

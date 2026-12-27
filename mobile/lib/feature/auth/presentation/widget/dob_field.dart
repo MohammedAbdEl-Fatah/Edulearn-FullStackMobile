@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_style.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../domain/validation_field.dart';
 
 class DobField extends StatefulWidget {
@@ -19,6 +20,9 @@ class _DobFieldState extends State<DobField> {
       initialDate: field.value ?? DateTime(2000, 1, 1),
       firstDate: DateTime(1900),
       lastDate: DateTime.now(),
+      builder: (context, child) {
+        return Theme(data: AppTheme.dateOfTheme(context), child: child!);
+      },
     );
 
     if (picked != null) {
