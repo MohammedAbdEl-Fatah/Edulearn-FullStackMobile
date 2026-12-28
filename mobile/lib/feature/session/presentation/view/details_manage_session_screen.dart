@@ -42,7 +42,7 @@ class DetailsManageSessionScreen extends StatelessWidget {
               // Feature content
               Expanded(
                 child: TabBarView(
-                  children: [const VideoScreen(), AssegnmentScreen()],
+                  children: [VideoScreen(), AssegnmentScreen()],
                 ),
               ),
             ],

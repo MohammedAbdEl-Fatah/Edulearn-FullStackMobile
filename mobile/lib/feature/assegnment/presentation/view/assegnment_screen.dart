@@ -1,8 +1,5 @@
-import 'package:edulearn_mobile/core/theme/app_style.dart';
-import 'package:edulearn_mobile/core/theme/extension.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/custom_upload_item.dart';
 import '../widget/custom_date_filed_assignment.dart';
 import '../widget/custom_info_file_assignment.dart';
@@ -20,7 +17,6 @@ class AssegnmentScreen extends StatelessWidget {
           onTap: () {
             //after uploaded make isUploaded is true
             isUploaded.value = !isUploaded.value;
-            print(isUploaded.value);
           },
           text: "Upload Assignment File",
         ),
